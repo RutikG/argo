@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: e-2-e-app
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/RutikG/Manifest
+    targetRevision: HEAD
+    path: .
+
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: default
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
